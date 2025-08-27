@@ -1,0 +1,38 @@
+# Build output
+dist/
+
+# Node dependencies
+node_modules/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Editor settings
+.idea/
+
+# OS-specific
+.DS_Store
+Thumbs.db
+
+# Tests & coverage
+coverage/
+*.lcov
+
+# Environment variables and keys
+.env
+.env.local
+.env.*.local
+*.key
+*.pem
+*.crt
+*.cert
+*.p12
+*.asc
+
+# Temporary files
+*.tmp
+*.temp
