@@ -1,19 +1,36 @@
 import chalk from "chalk";
-import yargs from "yargs";
-import { hideBin } from "yargs/helpers";
-import { getPitMessage } from "../index";
+import { make } from "..";
+import { args } from "../config/adapters/args.adapter";
 
-yargs(hideBin(process.argv))
-  .scriptName("pit-ts")
-  .command(
-    "$0",
-    "Imprime el mantra aguacatero",
-    () => {},
-    () => {
-      const msg = getPitMessage();
-      console.log(chalk.green(msg));
+(async function main() {
+  try {
+    const pitts = make(args.language, {
+      isHtml: args.html,
+      outRepository: args.copy
+        ? "clipboard"
+        : args.output !== undefined
+        ? "file"
+        : "console",
+      filePath: args.output,
+    });
+
+    // console.log(args.output === undefined);
+
+    switch (args._.at(0)) {
+      case "generate":
+        break;
+      case "history":
+        break;
+
+      case "mantra":
+      default:
+        await pitts.mantra(
+          args.emojis,
+          args.selector ?? Math.round(Math.random() * 1000)
+        );
+        break;
     }
-  )
-  .help(false)
-  .version(false)
-  .parse();
+  } catch (error) {
+    console.error(chalk.red(error));
+  }
+})();

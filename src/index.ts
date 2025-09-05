@@ -1,9 +1,33 @@
-export const PIT_MESSAGE = [
-  "La semilla del conocimiento yace en la tostada del tiempo 🥑.",
-  "Guacamole interdimensional fluye entre los bytes del alma.",
-  "Cuando el aguacate madura, el universo se repliega sobre sí mismo.",
-].join("\n");
+import { SupportedLanguage } from "./config/adapters/args.adapter";
+import { ClipboardRepository } from "./infrastructure/clipboard.output-repository";
+import { ConsoleRepository } from "./infrastructure/console.output-repository";
+import { FileRepository } from "./infrastructure/file.output-repository";
+import PitTS from "./lib/Pit";
 
-export function getPitMessage(): string {
-  return PIT_MESSAGE;
-}
+type Config = {
+  isHtml: boolean;
+  outRepository: "file" | "clipboard" | "console";
+  filePath?: string;
+};
+
+const make = (lang: SupportedLanguage, config?: Config) => {
+  switch (config?.outRepository) {
+    case "clipboard":
+      return new PitTS(new ClipboardRepository(), lang, config.isHtml);
+    case "file":
+      return new PitTS(
+        new FileRepository(
+          config.filePath
+            ? config.filePath
+            : `pitts.${config.isHtml ? "html" : "txt"}`
+        ),
+        lang,
+        config.isHtml
+      );
+
+    default:
+      return new PitTS(new ConsoleRepository(), lang, config?.isHtml ?? false);
+  }
+};
+
+export { make, PitTS };

@@ -1,0 +1,16 @@
+import { HtmlModifier } from "../../infrastructure/html.modifier";
+import { Rendeable } from "../interfaces/Rendeable";
+import { Modifier } from "./Modifier";
+
+export abstract class Output {
+  protected abstract defaultModifier: Modifier;
+
+  public abstract print(
+    renderables: Rendeable[],
+    includeEmoji: boolean
+  ): Promise<void>;
+
+  public getModifier(isHtml: boolean): Modifier {
+    return isHtml ? new HtmlModifier() : this.defaultModifier;
+  }
+}
