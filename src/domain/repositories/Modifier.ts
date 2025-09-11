@@ -5,7 +5,10 @@ export type Color =
   | "green"
   | "yellow"
   | "blue"
-  | "gray";
+  | "gray"
+  | "brown"
+  | "orange"
+  | "purple";
 
 export type ModifierOptions = {
   background?: Color;

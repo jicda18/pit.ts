@@ -1,3 +1,4 @@
+import { BypassModifier } from "../../infrastructure/bypass.modifier";
 import { HtmlModifier } from "../../infrastructure/html.modifier";
 import { Rendeable } from "../interfaces/Rendeable";
 import { Modifier } from "./Modifier";
@@ -10,7 +11,11 @@ export abstract class Output {
     includeEmoji: boolean
   ): Promise<void>;
 
-  public getModifier(isHtml: boolean): Modifier {
-    return isHtml ? new HtmlModifier() : this.defaultModifier;
+  public getModifier(isHtml: boolean, isRaw: boolean): Modifier {
+    if (isRaw) return new BypassModifier();
+
+    if (isHtml) return new HtmlModifier();
+
+    return this.defaultModifier;
   }
 }

@@ -6,6 +6,7 @@ import PitTS from "./lib/Pit";
 
 type Config = {
   isHtml: boolean;
+  isRaw: boolean;
   outRepository: "file" | "clipboard" | "console";
   filePath?: string;
 };
@@ -13,7 +14,12 @@ type Config = {
 const make = (lang: SupportedLanguage, config?: Config) => {
   switch (config?.outRepository) {
     case "clipboard":
-      return new PitTS(new ClipboardRepository(), lang, config.isHtml);
+      return new PitTS(
+        new ClipboardRepository(),
+        lang,
+        config.isHtml,
+        config.isRaw
+      );
     case "file":
       return new PitTS(
         new FileRepository(
@@ -22,11 +28,17 @@ const make = (lang: SupportedLanguage, config?: Config) => {
             : `pitts.${config.isHtml ? "html" : "txt"}`
         ),
         lang,
-        config.isHtml
+        config.isHtml,
+        config.isRaw
       );
 
     default:
-      return new PitTS(new ConsoleRepository(), lang, config?.isHtml ?? false);
+      return new PitTS(
+        new ConsoleRepository(),
+        lang,
+        config?.isHtml ?? false,
+        config?.isRaw ?? false
+      );
   }
 };
 

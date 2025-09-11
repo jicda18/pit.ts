@@ -6,6 +6,7 @@ import { args } from "../config/adapters/args.adapter";
   try {
     const pitts = make(args.language, {
       isHtml: args.html,
+      isRaw: args.raw,
       outRepository: args.copy
         ? "clipboard"
         : args.output !== undefined
@@ -20,6 +21,7 @@ import { args } from "../config/adapters/args.adapter";
       case "generate":
         break;
       case "history":
+        await pitts.histories(args.emojis, args.character ?? "pit.ts");
         break;
 
       case "mantra":

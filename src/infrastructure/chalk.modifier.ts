@@ -33,6 +33,12 @@ export class ChalkModifier extends Modifier {
         return chalkAdapter.bgBlue(text);
       case "gray":
         return chalkAdapter.bgGray(text);
+      case "brown":
+        return chalkAdapter.bgHex("#964B00")(text);
+      case "orange":
+        return chalkAdapter.bgHex("#FFA500")(text);
+      case "purple":
+        return chalkAdapter.bgHex("#A020F0")(text);
       default:
         return text;
     }
@@ -54,6 +60,12 @@ export class ChalkModifier extends Modifier {
         return chalkAdapter.blue(text);
       case "gray":
         return chalkAdapter.gray(text);
+      case "brown":
+        return chalkAdapter.hex("#964B00")(text);
+      case "orange":
+        return chalkAdapter.hex("#FFA500")(text);
+      case "purple":
+        return chalkAdapter.hex("#A020F0")(text);
       default:
         return text;
     }

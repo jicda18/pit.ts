@@ -5,7 +5,15 @@ import pkg from "../../../package.json";
 const supportedLanguages = ["en", "es"] as const;
 export type SupportedLanguage = (typeof supportedLanguages)[number];
 
-const characters = ["pit.ts", "loopsteak", "cocoton", "modulock"] as const;
+const characters = [
+  "pit.ts",
+  "loopsteak",
+  "cocoton",
+  "modulock",
+  "oldbyte",
+  "nulry",
+  "byddy",
+] as const;
 export type Characters = (typeof characters)[number];
 
 const resources = ["words", "sentences", "paragraphs"] as const;
@@ -25,6 +33,7 @@ export const args: ArgumentsCamelCase<{
   copy: boolean;
   language: SupportedLanguage;
   html: boolean;
+  raw: boolean;
 
   resource?: Resource;
   quantity?: number;
@@ -101,6 +110,12 @@ export const args: ArgumentsCamelCase<{
     default: "en",
     choices: supportedLanguages,
   })
+  .option("raw", {
+    alias: "r",
+    type: "boolean",
+    default: false,
+    describe: "",
+  })
   .check((argv) => {
     if (argv.source === "api" || argv.source === "ai") {
       if (!argv.url)
@@ -110,6 +125,12 @@ export const args: ArgumentsCamelCase<{
     if (argv.copy && argv.output) {
       throw new Error(
         "It is not possible to use the --copy and --output options at the same time, as using them simultaneously creates a contradiction."
+      );
+    }
+
+    if (argv.html && argv.raw) {
+      throw new Error(
+        "It is not possible to use the --raw and --html options at the same time, as using them simultaneously creates a contradiction."
       );
     }
 

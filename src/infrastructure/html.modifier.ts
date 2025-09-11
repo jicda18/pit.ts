@@ -30,6 +30,12 @@ export class HtmlModifier extends Modifier {
         return `<span style="background-color: blue;">${text}</span>`;
       case "gray":
         return `<span style="background-color: gray;">${text}</span>`;
+      case "brown":
+        return `<span style="background-color: #964B00;">${text}</span>`;
+      case "orange":
+        return `<span style="background-color: #FFA500;">${text}</span>`;
+      case "purple":
+        return `<span style="background-color: #A020F0;">${text}</span>`;
       default:
         return text;
     }
@@ -51,6 +57,12 @@ export class HtmlModifier extends Modifier {
         return `<span style="color: blue;">${text}</span>`;
       case "gray":
         return `<span style="color: gray;">${text}</span>`;
+      case "brown":
+        return `<span style="color: #964B00;">${text}</span>`;
+      case "orange":
+        return `<span style="color: #FFA500;">${text}</span>`;
+      case "purple":
+        return `<span style="color: #A020F0;">${text}</span>`;
       default:
         return text;
     }
