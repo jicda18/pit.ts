@@ -1,4 +1,4 @@
-import { Color, Modifier } from "../domain/repositories/Modifier";
+import { Modifier } from "../domain/repositories/Modifier";
 
 export class BypassModifier extends Modifier {
   bold(text: string): string {
@@ -14,11 +14,11 @@ export class BypassModifier extends Modifier {
     return text;
   }
 
-  background(text: string, color: Color): string {
+  background(text: string): string {
     return text;
   }
 
-  color(text: string, color: Color): string {
+  color(text: string): string {
     return text;
   }
 }

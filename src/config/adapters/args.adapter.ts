@@ -91,7 +91,7 @@ export const args: ArgumentsCamelCase<{
   })
   .option("language", {
     alias: "l",
-    default: "en",
+    default: "en" as const,
     choices: supportedLanguages,
   })
   .option("raw", {
@@ -118,4 +118,4 @@ export const args: ArgumentsCamelCase<{
   .strict()
   .help()
   .version(pkg.version)
-  .parseSync() as any;
+  .parseSync();

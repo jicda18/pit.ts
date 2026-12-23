@@ -13,7 +13,7 @@ yarn dev                          # run the CLI from source (random mantra)
 yarn dev mantra 1                 # a specific mantra (index is taken modulo the list length)
 yarn dev history byddy -l es      # a character history
 yarn type-check
-yarn lint:check                   # tslint
+yarn lint:check                   # eslint + typescript-eslint (eslint.config.mjs)
 yarn build                        # writes dist/ (needs rm, sed, chmod on PATH)
 ```
 
