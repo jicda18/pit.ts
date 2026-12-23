@@ -1,6 +1,7 @@
 import { generate as generateText } from "../application/generate";
 import type {
   Characters,
+  Mode,
   Resource,
   SupportedLanguage,
 } from "../config/adapters/args.adapter";
@@ -38,10 +39,16 @@ class PitTS {
     await this.output.print(renderables, includeEmoji);
   }
 
-  async generate(includeEmoji: boolean, resource: Resource, quantity = 1) {
+  async generate(
+    includeEmoji: boolean,
+    resource: Resource,
+    quantity = 1,
+    mode?: Mode
+  ) {
     const renderables = generateText({
       resource,
       quantity,
+      mode,
       language: this.language,
       modifier: this.output.getModifier(this.isHtml, this.isRaw),
       isHtml: this.isHtml,

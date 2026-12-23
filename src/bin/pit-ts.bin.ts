@@ -19,13 +19,11 @@ import { args } from "../config/adapters/args.adapter";
 
     switch (args._.at(0)) {
       case "generate":
-        if (args.mode !== undefined)
-          throw new Error("--mode is not implemented yet");
-
         await pitts.generate(
           args.emojis,
           args.resource ?? "paragraphs",
-          args.quantity
+          args.quantity,
+          args.mode
         );
         break;
       case "history":

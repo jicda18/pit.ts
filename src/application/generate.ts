@@ -1,4 +1,5 @@
 import type {
+  Mode,
   Resource,
   SupportedLanguage,
 } from "../config/adapters/args.adapter";
@@ -12,6 +13,7 @@ import {
   toRendeable,
 } from "../domain";
 import vocabulary from "../utils/generator";
+import modes from "../utils/modes";
 
 const MIN_SENTENCES = 3;
 const MAX_SENTENCES = 6;
@@ -38,6 +40,7 @@ type Options = {
   language: SupportedLanguage;
   modifier: Modifier;
   isHtml: boolean;
+  mode?: Mode;
   random?: () => number;
 };
 
@@ -47,17 +50,20 @@ export const generate = ({
   language,
   modifier,
   isHtml,
+  mode,
   random = Math.random,
 }: Options): Rendeable[] => {
   if (!Number.isInteger(quantity) || quantity < 1)
     throw new Error("The quantity must be a positive integer");
 
-  const { words, schemas, slots } = vocabulary[language];
+  const { words, schemas, slots } = mode
+    ? modes[language][mode]
+    : vocabulary[language];
   const pick = createPicker(random);
   const repeat = <T>(times: number, create: () => T) =>
     Array.from({ length: times }, create);
   const sentence = () =>
-    new SentenceSchema(pick(schemas)).toSentence(slots, modifier, pick);
+    new SentenceSchema(pick(schemas), mode).toSentence(slots, modifier, pick);
 
   switch (resource) {
     case "words": {

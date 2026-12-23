@@ -27,6 +27,7 @@ Generate placeholder text (`words`, `sentences` or `paragraphs`; quantity defaul
 pit-ts generate words 20
 pit-ts generate sentences 3 -l es
 pit-ts generate paragraphs 2 --html -o lorem.html
+pit-ts generate paragraphs 2 --mode zen   # zen, hero or philosophical
 ```
 
 ## 🚀 Package Usage

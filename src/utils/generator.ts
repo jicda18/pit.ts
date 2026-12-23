@@ -2,13 +2,13 @@ import type { Term } from "../domain";
 
 // Slots are whole singular phrases, so no gender or number agreement is needed
 // between them. Schemas carry no final period: Sentence adds it.
-type Vocabulary = {
+export type Vocabulary = {
   words: Term[];
   schemas: string[];
   slots: Record<"subject" | "action" | "place" | "time", Term[]>;
 };
 
-const plain = (...texts: string[]): Term[] => texts.map((text) => ({ text }));
+export const plain = (...texts: string[]): Term[] => texts.map((text) => ({ text }));
 
 const en: Vocabulary = {
   words: [

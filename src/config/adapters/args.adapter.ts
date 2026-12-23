@@ -51,6 +51,7 @@ export const args: ArgumentsCamelCase<{
       .option("mode", {
         alias: "m",
         choices: modes,
+        describe: "tone of the generated text",
       });
   })
   .command("history [character]", "generate a character history", (command) => {
