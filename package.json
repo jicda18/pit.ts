@@ -1,5 +1,5 @@
 {
-  "name": "pit.ts",
+  "name": "@cruxys/pit.ts",
   "version": "1.0.0",
   "description": "🥑 Avocado‑flavored placeholder text generator — the greenest, creamiest lorem ipsum in the world.",
   "author": {
@@ -14,7 +14,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/jicda18/pit.ts.git"
+    "url": "git+https://github.com/jicda18/pit.ts.git"
   },
   "main": "dist/index.js",
   "bin": {
@@ -24,6 +24,9 @@
   "files": [
     "dist"
   ],
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "clean": "rm -rf dist",
     "type-check": "tsc --noEmit",

@@ -8,9 +8,9 @@ A fast, modular, and extensible CLI designed to also power a future web app.
 ## 📦 Installation
 
 ```bash
-npm install -g pit.ts
+npm install -g @cruxys/pit.ts
 # or with yarn
-yarn global add pit.ts
+yarn global add @cruxys/pit.ts
 ```
 
 ## </> Terminal Usage
@@ -46,7 +46,7 @@ pit-ts generate paragraphs 2 --mode zen   # zen, hero or philosophical
 ## 🚀 Package Usage
 
 ```ts
-import { make } from 'pit.ts';
+import { make } from '@cruxys/pit.ts';
 
 await make('en').mantra(true, 0);
 await make('es').histories(false, 'byddy');
