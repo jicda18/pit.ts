@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-Pit.ts is an avocado-themed placeholder text generator: a CLI (`pit-ts`) that is also meant to power a future web app. Node >= 22, yarn.
+Pit.ts is an avocado-themed placeholder text generator: a CLI (`pit-ts`) that is also meant to power a future web app. Node >= 22.12, yarn.
 
 ## Commands
 
@@ -13,12 +13,13 @@ yarn dev                          # run the CLI from source (random mantra)
 yarn dev mantra 1                 # a specific mantra (index is taken modulo the list length)
 yarn dev history byddy -l es      # a character history
 yarn dev generate sentences 3     # placeholder text (words | sentences | paragraphs)
+yarn test                         # node:test through ts-node (tests/)
 yarn type-check
 yarn lint:check                   # eslint + typescript-eslint (eslint.config.mjs)
 yarn build                        # writes dist/ (needs rm, sed, chmod on PATH)
 ```
 
-There is no test framework or test script.
+Tests live in `tests/` and use `node:test`; run one file with `node -r ts-node/register --test tests/generate.test.ts`.
 
 ## Architecture
 

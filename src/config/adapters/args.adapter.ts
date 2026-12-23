@@ -99,7 +99,7 @@ export const args: ArgumentsCamelCase<{
     alias: "r",
     type: "boolean",
     default: false,
-    describe: "",
+    describe: "Plain text, no styles",
   })
   .check((argv) => {
     if (argv.copy && argv.output) {

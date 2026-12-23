@@ -14,13 +14,16 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Cruxys/pitts.git"
+    "url": "https://github.com/jicda18/pit.ts.git"
   },
   "main": "dist/index.js",
   "bin": {
     "pit-ts": "dist/bin/pit-ts.bin.js"
   },
   "types": "dist/types/index.d.ts",
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "clean": "rm -rf dist",
     "type-check": "tsc --noEmit",
@@ -28,9 +31,11 @@
     "build:js": "tsc",
     "build:exec": "sed -i '1i #!/usr/bin/env node' dist/bin/pit-ts.bin.js && chmod +x dist/bin/pit-ts.bin.js",
     "build": "yarn clean && yarn build:types && yarn build:js && yarn build:exec",
-    "lint:check": "eslint src",
+    "lint:check": "eslint src tests",
     "dev": "ts-node src/bin/pit-ts.bin.ts",
-    "start": "yarn build && dist/bin/pit-ts.bin.js"
+    "start": "yarn build && dist/bin/pit-ts.bin.js",
+    "test": "node -r ts-node/register --test \"tests/*.test.ts\"",
+    "prepublishOnly": "yarn build"
   },
   "keywords": [
     "pit.ts",
@@ -42,7 +47,7 @@
     "avocado"
   ],
   "engines": {
-    "node": ">=22"
+    "node": ">=22.12"
   },
   "dependencies": {
     "chalk": "^5.6.0",
