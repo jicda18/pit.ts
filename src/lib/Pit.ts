@@ -1,5 +1,5 @@
 import { Characters, SupportedLanguage } from "../config/adapters/args.adapter";
-import { Output } from "../domain";
+import { Output, Paragraph, Sentence } from "../domain";
 import { HISTORIES, MANTRA } from "../utils/consts";
 
 class PitTS {
@@ -17,9 +17,18 @@ class PitTS {
       this.language
     );
 
-    const index = selector % mantraLanguage.length;
+    if (!Number.isInteger(selector))
+      throw new Error("The mantra selector must be an integer");
 
-    const renderables = mantraLanguage[index];
+    const { length } = mantraLanguage;
+    const index = ((selector % length) + length) % length;
+
+    // short mantras are bare sentences: wrap them so HTML output gets its <p>
+    const renderables = mantraLanguage[index].map((element) =>
+      element instanceof Sentence
+        ? new Paragraph([element], this.isHtml)
+        : element
+    );
 
     await this.output.print(renderables, includeEmoji);
   }

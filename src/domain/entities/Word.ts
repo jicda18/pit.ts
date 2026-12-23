@@ -1,4 +1,3 @@
-import { before } from "node:test";
 import { Rendeable } from "../interfaces/Rendeable";
 
 type Emoji = {

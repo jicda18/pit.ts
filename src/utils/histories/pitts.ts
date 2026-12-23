@@ -228,7 +228,7 @@ const es = (modifier: Modifier, isHtml: boolean): Rendeable[] => [
         new Word("tratara"),
         new Word("—"),
         new Word("fue"),
-        new Word("alli,"),
+        new Word("allí,"),
         new Word("entre"),
         new Word("commits"),
         new Word("sin"),

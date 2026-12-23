@@ -34,5 +34,6 @@ import { args } from "../config/adapters/args.adapter";
     }
   } catch (error) {
     console.error(chalk.red(error));
+    process.exitCode = 1;
   }
 })();

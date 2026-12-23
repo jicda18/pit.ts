@@ -12,7 +12,7 @@ export class FileRepository extends Output {
       throw new Error(`Parent directory does not exist: ${dirPath}`);
 
     if (!fs.statSync(dirPath).isDirectory())
-      throw new Error(`Parent does not a directory: ${dirPath}`);
+      throw new Error(`Parent is not a directory: ${dirPath}`);
 
     super();
   }

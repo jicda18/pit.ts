@@ -153,7 +153,7 @@ const es = (modifier: Modifier, isHtml: boolean): Rendeable[] => [
         new Word("los"),
         new Word("commits"),
         new Word("lo"),
-        new Word("secó", { character: "💀" }),
+        new Word("secaron", { character: "💀" }),
       ]),
     ],
     isHtml
@@ -167,7 +167,7 @@ const es = (modifier: Modifier, isHtml: boolean): Rendeable[] => [
         new Word("parches"),
         new Word("retro,"),
         new Word("que"),
-        new Word("fuerza"),
+        new Word("fuerzan"),
         new Word("a"),
         new Word("degradar"),
         new Word("el"),

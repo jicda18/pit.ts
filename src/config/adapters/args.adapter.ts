@@ -22,13 +22,8 @@ export type Resource = (typeof resources)[number];
 export const modes = ["zen", "hero", "philosophical"] as const;
 export type Mode = (typeof modes)[number];
 
-export const sources = ["local", "api", "ai"] as const;
-export type Source = (typeof sources)[number];
-
 export const args: ArgumentsCamelCase<{
   output?: string;
-  source: Source;
-  url?: string;
   emojis: boolean;
   copy: boolean;
   language: SupportedLanguage;
@@ -42,8 +37,8 @@ export const args: ArgumentsCamelCase<{
   mode?: Mode;
 }> = yargs(hideBin(process.argv))
   .scriptName("pit-ts")
-  .command("generate <resource> [quantity]", "generate a resource", (yargs) => {
-    return yargs
+  .command("generate <resource> [quantity]", "generate a resource", (command) => {
+    return command
       .positional("resource", {
         describe: `resource: ${resources.join(", ")}`,
         choices: resources,
@@ -58,15 +53,15 @@ export const args: ArgumentsCamelCase<{
         choices: modes,
       });
   })
-  .command("history [character]", "generate a character history", (yargs) => {
-    return yargs.positional("character", {
+  .command("history [character]", "generate a character history", (command) => {
+    return command.positional("character", {
       describe: "character name",
       choices: characters,
       default: "pit.ts",
     });
   })
-  .command("mantra [selector]", "generate a mantra", (yargs) => {
-    return yargs.positional("selector", {
+  .command("mantra [selector]", "generate a mantra", (command) => {
+    return command.positional("selector", {
       describe: "mantra index",
       type: "number",
     });
@@ -75,17 +70,6 @@ export const args: ArgumentsCamelCase<{
     alias: "o",
     type: "string",
     describe: "Write to a given file",
-  })
-  .option("source", {
-    alias: "s",
-    choices: sources,
-    default: "local",
-    describe: "Select resource origin",
-  })
-  .option("url", {
-    alias: "u",
-    type: "string",
-    describe: "Required url for source api and ai",
   })
   .option("emojis", {
     alias: "e",
@@ -117,11 +101,6 @@ export const args: ArgumentsCamelCase<{
     describe: "",
   })
   .check((argv) => {
-    if (argv.source === "api" || argv.source === "ai") {
-      if (!argv.url)
-        throw new Error(`--url is required when source is "${argv.source}"`);
-    }
-
     if (argv.copy && argv.output) {
       throw new Error(
         "It is not possible to use the --copy and --output options at the same time, as using them simultaneously creates a contradiction."
