@@ -1,4 +1,9 @@
-import { Characters, SupportedLanguage } from "../config/adapters/args.adapter";
+import { generate as generateText } from "../application/generate";
+import type {
+  Characters,
+  Resource,
+  SupportedLanguage,
+} from "../config/adapters/args.adapter";
 import { Output, Paragraph, Sentence } from "../domain";
 import { HISTORIES, MANTRA } from "../utils/consts";
 
@@ -29,6 +34,18 @@ class PitTS {
         ? new Paragraph([element], this.isHtml)
         : element
     );
+
+    await this.output.print(renderables, includeEmoji);
+  }
+
+  async generate(includeEmoji: boolean, resource: Resource, quantity = 1) {
+    const renderables = generateText({
+      resource,
+      quantity,
+      language: this.language,
+      modifier: this.output.getModifier(this.isHtml, this.isRaw),
+      isHtml: this.isHtml,
+    });
 
     await this.output.print(renderables, includeEmoji);
   }

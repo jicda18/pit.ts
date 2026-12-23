@@ -12,6 +12,7 @@ Pit.ts is an avocado-themed placeholder text generator: a CLI (`pit-ts`) that is
 yarn dev                          # run the CLI from source (random mantra)
 yarn dev mantra 1                 # a specific mantra (index is taken modulo the list length)
 yarn dev history byddy -l es      # a character history
+yarn dev generate sentences 3     # placeholder text (words | sentences | paragraphs)
 yarn type-check
 yarn lint:check                   # eslint + typescript-eslint (eslint.config.mjs)
 yarn build                        # writes dist/ (needs rm, sed, chmod on PATH)
@@ -36,10 +37,12 @@ Styling is resolved when the tree is **built**, not when it is printed:
 
 Content lives in `src/utils/mantras.ts` (a list of mantras, each a `Rendeable[]`) and `src/utils/histories/*.ts` (one per character). Each module exports `{ en, es }` factories taking `(modifier, isHtml)`, so any content change needs both languages. `src/utils/consts.ts` dispatches by language and character. Adding a character means a new history file, an entry in `characters` in `args.adapter.ts`, and a case in both language branches of `consts.ts`.
 
+`generate` does not use those trees: `src/utils/generator.ts` holds plain data per language (words, sentence schemas like `{subject} {action}`, and slot phrases), and `src/application/generate.ts` turns it into `Rendeable` nodes through `SentenceSchema`. Slot phrases are whole singular phrases so schemas need no agreement rules.
+
 CLI parsing and the shared types (`SupportedLanguage`, `Characters`, `Mode`, etc.) live in `src/config/adapters/args.adapter.ts`. Importing a value from it parses `process.argv` as a side effect, so library code should use `import type` or type-only imports from it.
 
 ## Not implemented yet
 
-The CLI accepts these, but they do nothing: the `generate` command, `--mode`. `SentenceSchema.toSentence()` throws, and `src/application` is empty.
+`--mode` is accepted by `generate` but fails with "not implemented yet".
 
 `-h` is the alias for `--html`, not help.

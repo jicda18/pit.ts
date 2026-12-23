@@ -21,12 +21,21 @@ Generate the Avocado Mantra:
 pit-ts
 ```
 
+Generate placeholder text (`words`, `sentences` or `paragraphs`; quantity defaults to 1):
+
+```bash
+pit-ts generate words 20
+pit-ts generate sentences 3 -l es
+pit-ts generate paragraphs 2 --html -o lorem.html
+```
+
 ## 🚀 Package Usage
 
 ```bash
 import { make } from 'pit.ts';
 
 await make('en').mantra(true, 0);
+await make('es').generate(false, 'paragraphs', 3);
 ```
 
 ## ⚙ Requirements
